@@ -1,0 +1,3 @@
+# Optional compiled scan; select a release compatible with your Torch/CUDA build.
+# This source package's cuda scan path uses the Mamba-1 selective scan operator.
+mamba-ssm>=2.2,<3
