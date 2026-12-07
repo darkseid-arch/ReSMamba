@@ -1,0 +1,114 @@
+{
+  "model": {
+    "in_channels": 3,
+    "num_classes": 6,
+    "widths": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "depths": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "decoder_dim": 64,
+    "state_dim": 16,
+    "window_size": 8,
+    "patch_size": 4,
+    "max_patches": 128,
+    "kmeans_steps": 3,
+    "backend": "torch",
+    "checkpoint_blocks": true,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "data": {
+    "num_classes": 6,
+    "class_names": [
+      "impervious",
+      "building",
+      "low_vegetation",
+      "tree",
+      "car",
+      "clutter"
+    ],
+    "palette": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        0,
+        255,
+        0
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        255,
+        0,
+        0
+      ]
+    ],
+    "train": "../data/potsdam/manifests/train.json",
+    "val": "../data/potsdam/manifests/val.json",
+    "test": null,
+    "label_mode": "isprs",
+    "ignore_index": 255,
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "image_scale": 255,
+    "crop_size": 512,
+    "patches_per_scene": 1,
+    "color_jitter": 0.2,
+    "rotate90": false
+  },
+  "training": {
+    "output": "../artifacts/potsdam",
+    "epochs": 300,
+    "batch_size": 8,
+    "workers": 4,
+    "seed": 42,
+    "lr": 0.0001,
+    "weight_decay": 0.005,
+    "min_lr": 0.0,
+    "precision": "fp32",
+    "clip_grad": 1.0,
+    "dice_weight": 1.0,
+    "connectivity_weight": 1.0,
+    "pretrained": null
+  },
+  "validation": {
+    "mode": "resize",
+    "size": 512,
+    "overlap": 128
+  }
+}
